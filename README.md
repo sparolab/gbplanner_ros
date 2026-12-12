@@ -76,7 +76,7 @@ converted to ROS 2 parameters at launch time.
 |---|---|---|
 | `odometry` | `nav_msgs/Odometry` | robot pose and velocity (`odometry_topic`) |
 | `pointcloud` | `sensor_msgs/PointCloud2` | depth sensor, fused into the voxblox map (`pointcloud_topic`) |
-| TF | | from the map frame to the sensor frame (frames set in the config folder) |
+| `/tf`, `/tf_static` | `tf2_msgs/TFMessage` | from the map frame to the sensor frame (frames set in the config folder) |
 
 Start, stop and homing are services of the planner control interface, e.g.
 `/planner_control_interface/std_srvs/automatic_planning`, `.../stop` and
