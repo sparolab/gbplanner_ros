@@ -24,8 +24,6 @@ catkin build gbplanner pci_general
 colcon build --packages-up-to gbplanner pci_general
 ```
 
-Used by [CUTE-Planner](https://github.com/sparolab/CUTE-Planner).
-
 ## License
 
 BSD-3-Clause, as upstream ([`ros1/LICENSE`](ros1/LICENSE)): gbplanner_ros, pci_general and adaptive_obb_ros by the
