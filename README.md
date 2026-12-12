@@ -14,8 +14,8 @@ ros2/   ROS 2 Jazzy: the same packages ported (rclcpp, ament, tf2), plus ros1_co
         ROS 1 -> ROS 2 shim the port uses: parameters, timers, logging)
 ```
 
-Each side builds alone: `ros1/` is ignored by colcon (`COLCON_IGNORE`) and `ros2/` by catkin (`CATKIN_IGNORE`), so the
-repository can sit in either workspace.
+`ros1/` carries a `COLCON_IGNORE`, so colcon skips it. For catkin, mark `ros2/` with a local `CATKIN_IGNORE` (below; not
+tracked, since colcon honours `CATKIN_IGNORE` as well).
 
 ## Install
 
@@ -27,6 +27,7 @@ sudo apt install python3-catkin-tools python3-vcstool libgoogle-glog-dev git-lfs
 mkdir -p ~/gbplanner_ws/src && cd ~/gbplanner_ws/src
 git clone https://github.com/sparolab/gbplanner_ros.git
 vcs import < gbplanner_ros/ros1/deps.repos          # BehaviorTree.CPP and the catkin helpers (catkin_simple, eigen_catkin, minkindr, ...)
+touch gbplanner_ros/ros2/CATKIN_IGNORE                # catkin: skip the ROS 2 tree
 cd .. && catkin config --extend /opt/ros/noetic -DCMAKE_BUILD_TYPE=Release && catkin build
 source devel/setup.bash
 ```
