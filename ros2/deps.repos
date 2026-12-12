@@ -1,0 +1,3 @@
+# ROS 2: what ros2/ needs besides the packages in this repository and apt
+repositories:
+  mav_comm: {type: git, url: https://github.com/ethz-asl/mav_comm.git, version: ros2}

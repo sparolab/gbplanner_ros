@@ -1,0 +1,14 @@
+# ROS 1: what ros1/ needs besides the packages in this repository (from ros1/vcstool/packages.repos)
+repositories:
+  BehaviorTree.CPP:              {type: git, url: https://github.com/ntnu-arl/BehaviorTree.CPP.git, version: catkin_support}
+  misc/catkin_boost_python_buildtool: {type: git, url: https://github.com/ethz-asl/catkin_boost_python_buildtool.git, version: master}
+  misc/catkin_simple:            {type: git, url: https://github.com/catkin/catkin_simple.git, version: master}
+  misc/eigen_catkin:             {type: git, url: https://github.com/ethz-asl/eigen_catkin.git, version: master}
+  misc/eigen_checks:             {type: git, url: https://github.com/ethz-asl/eigen_checks.git, version: master}
+  misc/gflags_catkin:            {type: git, url: https://github.com/ethz-asl/gflags_catkin.git, version: master}
+  misc/glog_catkin:              {type: git, url: https://github.com/ethz-asl/glog_catkin.git, version: master}
+  misc/mav_comm:                 {type: git, url: https://github.com/ethz-asl/mav_comm.git, version: master}
+  misc/minkindr:                 {type: git, url: https://github.com/ethz-asl/minkindr.git, version: master}
+  misc/minkindr_ros:             {type: git, url: https://github.com/ethz-asl/minkindr_ros.git, version: master}
+  misc/numpy_eigen:              {type: git, url: https://github.com/ethz-asl/numpy_eigen.git, version: master}
+  misc/protobuf_catkin:          {type: git, url: https://github.com/ethz-asl/protobuf_catkin.git, version: master}
