@@ -14,8 +14,8 @@ ros2/   ROS 2 Jazzy: the same packages ported (rclcpp, ament, tf2), plus ros1_co
         ROS 1 -> ROS 2 shim the port uses: parameters, timers, logging)
 ```
 
-`ros1/` carries a `COLCON_IGNORE`, so colcon skips it. For catkin, mark `ros2/` with a local `CATKIN_IGNORE` (below; not
-tracked, since colcon honours `CATKIN_IGNORE` as well).
+catkin and colcon honour each other's ignore markers (`CATKIN_IGNORE`, `COLCON_IGNORE`), so neither tree carries a
+tracked one: mark the tree you do not build with a local marker (below).
 
 ## Install
 
@@ -44,6 +44,7 @@ mkdir -p ~/gbplanner_ws/src && cd ~/gbplanner_ws/src
 git clone https://github.com/sparolab/gbplanner_ros.git
 vcs import < gbplanner_ros/ros2/deps.repos          # mav_comm (ros2)
 git -C mav_comm apply ../gbplanner_ros/ros2/patches/mav_comm.patch   # mav_msgs headers where rosidl exports them
+touch gbplanner_ros/ros1/COLCON_IGNORE                # colcon: skip the ROS 1 tree
 touch mav_comm/{mav_comm,mav_planning_msgs,mav_state_machine_msgs,mav_system_msgs}/COLCON_IGNORE
 cd .. && colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
 source install/setup.bash
